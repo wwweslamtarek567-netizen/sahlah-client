@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العب واكسب - سهلة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif;margin:0;padding:0}
+body{background:#f8f8f8;text-align:center;padding-bottom:30px}
+.top{background:#ff6a00;padding:18px;color:white;font-size:26px;font-weight:900;border-radius:0 0 28px 28px}
+.top small{display:block;font-size:14px;font-weight:700;margin-top:4px;opacity:.95}
+.wheel-wrap{position:relative;width:300px;height:300px;margin:25px auto 10px}
+#wheel{
+  width:100%;height:100%;border-radius:50%;
+  border:8px solid #fff;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+  background: conic-gradient(
+    #ff6a00 0deg 45deg,
+    #ffd700 45deg 90deg,
+    #00A651 90deg 135deg,
+    #ff3b30 135deg 180deg,
+    #7b61ff 180deg 225deg,
+    #00bcd4 225deg 270deg,
+    #ff9800 270deg 315deg,
+    #ffeb3b 315deg 360deg
+  );
+  transition: transform 4s cubic-bezier(0.15, 0.9, 0.25, 1);
+  position:relative;
+}
+#wheel::after{
+  content:"🎡";
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:70px;height:70px;background:white;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;box-shadow:0 4px 12px rgba(0,0,0,.2);
+}
+.pointer{
+  position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+  width:0;height:0;border-left:18px solid transparent;
+  border-right:18px solid transparent;border-top:32px solid #111;
+  z-index:5;
+}
+.labels{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  font-size:11px;font-weight:900;color:#111;
+}
+.labels span{position:absolute;left:50%;top:50%;transform-origin:0 0;}
+.spin-btn{
+  background:#ff6a00;color:white;border:none;
+  padding:15px 50px;border-radius:50px;
+  font-size:20px;font-weight:900;cursor:pointer;
+  box-shadow:0 6px 15px rgba(255,106,0,.35);margin-top:15px;
+}
+.spin-btn:disabled{background:#ccc;box-shadow:none}
+.result{
+  background:white;margin:20px 14px 0;padding:20px;border-radius:20px;
+  box-shadow:0 6px 20px rgba(0,0,0,.06);display:none;
+}
+.result h2{font-size:22px;color:#ff6a00}
+.result p{color:#555;margin-top:6px;font-size:16px}
+.result b{color:#00A651;font-size:20px}
+.back{display:inline-block;margin-top:18px;color:#ff6a00;font-weight:900;text-decoration:none}
+.coins{font-size:14px;font-weight:800;color:#666;margin-top:8px}
+</style>
+</head>
+<body>
+
+<div class="top">🎡 العب واكسب<small>لف العجلة واكسب خصم أو توصيل مجاني</small></div>
+
+<div class="wheel-wrap">
+  <div class="pointer"></div>
+  <div id="wheel"></div>
+  <div class="labels">
+    <span style="transform:rotate(22deg) translate(105px,-8px)">خصم 10%</span>
+    <span style="transform:rotate(67deg) translate(105px,-8px)">حاول تاني</span>
+    <span style="transform:rotate(112deg) translate(105px,-8px)">توصيل مجاني</span>
+    <span style="transform:rotate(157deg) translate(105px,-8px)">خصم 20%</span>
+    <span style="transform:rotate(202deg) translate(105px,-8px)">50 جنيه</span>
+    <span style="transform:rotate(247deg) translate(105px,-8px)">حاول تاني</span>
+    <span style="transform:rotate(292deg) translate(105px,-8px)">خصم 15%</span>
+    <span style="transform:rotate(337deg) translate(105px,-8px)">هدية 🎁</span>
+  </div>
+</div>
+
+<div class="coins">ليك محاولة واحدة كل يوم 🔥</div>
+<button class="spin-btn" id="spinBtn" onclick="spin()">لف العجلة</button>
+
+<div class="result" id="resultBox">
+  <h2 id="resultTitle">مبروك 🎉</h2>
+  <p>كسبت: <b id="prizeText"></b></p>
+  <p id="codeText"></p>
+</div>
+
+<a href="index.html" class="back">⬅ رجوع للرئيسية</a>
+
+<script>
+const prizes = [
+  "خصم 10%", "حاول تاني", "توصيل مجاني", "خصم 20%",
+  "50 جنيه رصيد", "حاول تاني", "خصم 15%", "هدية مفاجأة 🎁"
+];
+let currentDeg = 0;
+let spinning = false;
+
+function spin(){
+  if(spinning) return;
+  // محاولة واحدة في اليوم
+  const today = new Date().toDateString();
+  if(localStorage.getItem('sahla_spin_day') === today){
+    alert('لعبت النهاردة خلاص، تعالى بكرة وجرب حظك تاني ❤️');
+    return;
+  }
+
+  spinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('resultBox').style.display = 'none';
+
+  const randomIndex = Math.floor(Math.random() * 8);
+  // كل قطعة 45 درجة، بنحسب اللفة عشان تقف على الجايزة
+  const segmentAngle = 45;
+  const target = 360 * 5 + (360 - (randomIndex * segmentAngle + segmentAngle/2));
+  currentDeg += target;
+  document.getElementById('wheel').style.transform = `rotate(${currentDeg}deg)`;
+
+  setTimeout(()=>{
+    const prize = prizes[randomIndex];
+    localStorage.setItem('sahla_spin_day', today);
+    const box = document.getElementById('resultBox');
+    box.style.display = 'block';
+    if(prize === "حاول تاني"){
+      document.getElementById('resultTitle').textContent = "حظ أوفر 😅";
+      document.getElementById('prizeText').textContent = prize;
+      document.getElementById('codeText').textContent = "جرب بكرة، حظك هيكون أحسن";
+    } else {
+      document.getElementById('resultTitle').textContent = "مبروك كسبت 🎉";
+      document.getElementById('prizeText').textContent = prize;
+      const code = "SAHLA-" + Math.floor(1000 + Math.random()*9000);
+      document.getElementById('codeText').innerHTML = "كود الخصم بتاعك: <b>" + code + "</b><br>خد سكرين شوت وابعته لخدمة العملاء";
+    }
+    spinning = false;
+  }, 4200);
+}
+
+// لو لعب النهاردة، اقفل الزرار
+if(localStorage.getItem('sahla_spin_day') === new Date().toDateString()){
+  document.getElementById('spinBtn').textContent = "لعبت النهاردة، تعالى بكرة";
+  document.getElementById('spinBtn').disabled = true;
+}
+</script>
+</body>
+  </html>
