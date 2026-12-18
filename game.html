@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العب واكسب - سهلة | 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Cairo',sans-serif;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(180deg,#ff9d00,#ff6a00 45%,#ff3d00);min-height:100vh;padding-bottom:24px;overflow-x:hidden;perspective:1200px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px}
+.points{background:linear-gradient(180deg,#4a1c00,#2a0f00);color:#fff;border-radius:40px;padding:6px 8px 6px 6px;display:flex;align-items:center;gap:8px;font-size:24px;font-weight:900;box-shadow:0 8px 0 #1a0a00,0 12px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25);transform:translateZ(20px)}
+.points .star{font-size:30px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.points .plus{background:linear-gradient(#00e676,#00a651);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid #fff;box-shadow:0 4px 0 #006b2e;cursor:pointer}
+.icons{display:flex;gap:10px}
+.icons span{width:52px;height:52px;background:linear-gradient(180deg,#2e9bff,#0a6cff);border:3px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 6px 0 #004a9e,0 10px 18px rgba(0,0,0,.3);cursor:pointer;transform:translateZ(15px)}
+.invite{background:linear-gradient(180deg,#c15cff,#7b2ff7 60%,#5a00b0);margin:4px 14px 16px;border-radius:26px;padding:16px 12px;text-align:center;color:#fff;border:3px solid #ffe600;box-shadow:0 10px 0 #3a0070,0 18px 30px rgba(0,0,0,.3),inset 0 3px 0 rgba(255,255,255,.3);cursor:pointer;transform:rotateX(4deg)}
+.invite h2{font-size:36px;color:#ffe600;text-shadow:0 4px 0 #4a0070;line-height:1}
+.invite p{font-size:22px;font-weight:900}
+.invite small{display:inline-block;margin-top:8px;background:#fff;color:#7b2ff7;padding:4px 18px;border-radius:20px;font-weight:900}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:0 12px}
+.card{background:#fff;border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2),0 14px 25px rgba(0,0,0,.25);border:3px solid #fff;cursor:pointer;transform-style:preserve-3d;transition:.15s}
+.card:active{transform:translateY(4px) scale(.97);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.card .img{height:92px;display:flex;align-items:center;justify-content:center;font-size:54px;transform:translateZ(18px);text-shadow:0 5px 0 rgba(0,0,0,.15)}
+.card h3{font-size:16px;line-height:1.1;padding:8px 2px 0;color:#fff}
+.card p{font-size:11px;font-weight:800;color:#ffe600;padding-bottom:9px}
+.card.red .img{background:radial-gradient(circle at 30% 30%,#ff7a70,#ff3b30)} .card.red h3,.card.red p{background:#c80000}
+.card.blue .img{background:radial-gradient(circle at 30% 30%,#6fc0ff,#0a6cff)} .card.blue h3,.card.blue p{background:#003d99}
+.card.green .img{background:radial-gradient(circle at 30% 30%,#6fffa0,#00c853)} .card.green h3,.card.green p{background:#006b2e}
+.row2{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;padding:14px 12px 0}
+.big-card{border-radius:20px;padding:14px;text-align:center;color:#fff;cursor:pointer;box-shadow:0 8px 0 rgba(0,0,0,.25),0 14px 25px rgba(0,0,0,.25);transform:translateZ(10px)}
+.big-card h3{font-size:20px;text-shadow:0 3px 0 rgba(0,0,0,.25)} .big-card p{font-size:12px;color:#ffe600;font-weight:800}
+.purple{background:linear-gradient(180deg,#d06bff,#7b2ff7);border:3px solid #fff}
+.green2{background:linear-gradient(180deg,#9dff6b,#00a651);border:3px solid #fff}
+.bottom{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px;padding:16px 12px 0;align-items:end}
+.b-btn{border-radius:24px;padding:14px 4px;text-align:center;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.3),0 12px 20px rgba(0,0,0,.25);transform:translateZ(10px)}
+.b-btn:active{transform:translateY(4px)}
+.b-btn small{display:block;font-size:14px}
+.brown{background:linear-gradient(#9a4b00,#7a3b00)}.orange{background:linear-gradient(#ff9a00,#ff6a00)}.pink{background:linear-gradient(#ff4d9e,#ff0066);padding:16px 4px}
+.pink h3{font-size:24px;color:#ffe600;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.page{display:none;padding:14px}.page.active{display:block}
+.white{background:#fff;border-radius:26px;padding:20px;margin-top:10px;box-shadow:0 12px 0 rgba(0,0,0,.12),0 20px 35px rgba(0,0,0,.2)}
+.wheel-wrap{position:relative;width:300px;height:300px;margin:18px auto;perspective:800px}
+#wheel{width:100%;height:100%;border-radius:50%;border:10px solid #fff;box-shadow:0 15px 0 #d1d1d1,0 25px 40px rgba(0,0,0,.35),inset 0 0 0 8px #ff6a00;background:conic-gradient(#ff6a00 0 45deg,#ffd700 45deg 90deg,#00A651 90deg 135deg,#ff3b30 135deg 180deg,#7b61ff 180deg 225deg,#00bcd4 225deg 270deg,#ff9800 270deg 315deg,#ffeb3b 315deg 360deg);transition:transform 4.5s cubic-bezier(.12,.8,.15,1);position:relative;transform-style:preserve-3d}
+#wheel::after{content:"🎡";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) translateZ(30px);width:72px;height:72px;background:radial-gradient(circle at 30% 30%,#fff,#eee);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 8px 0 #bbb,0 12px 20px rgba(0,0,0,.3)}
+.pointer{position:absolute;top:-14px;left:50%;transform:translateX(-50%) translateZ(40px);border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid #111;z-index:5;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
+.labels{position:absolute;inset:0;z-index:2;pointer-events:none;font-size:11px;font-weight:900}
+.labels span{position:absolute;left:50%;top:50%;transform-origin:0 0}
+.btn{background:linear-gradient(180deg,#ff8a00,#ff6a00);color:#fff;border:none;padding:15px 30px;border-radius:50px;font-size:18px;font-weight:900;cursor:pointer;width:100%;margin-top:12px;box-shadow:0 7px 0 #b33e00,0 12px 20px rgba(255,106,0,.35)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #b33e00}
+.btn:disabled{background:#ccc;box-shadow:none}
+.back{color:#ff6a00;font-weight:900;cursor:pointer;display:inline-block;margin-bottom:8px}
+.opt{background:#f8f8f8;border:2px solid #eee;padding:13px;border-radius:16px;margin:8px 0;font-weight:800;cursor:pointer;text-align:right;box-shadow:0 4px 0 #e5e5e5}
+.opt.correct{background:#d4edda;border-color:#00A651}.opt.wrong{background:#f8d7da;border-color:#ff3b30}
+input{width:100%;padding:13px;border-radius:14px;border:2px solid #eee;font-family:'Cairo';font-weight:800;text-align:center;font-size:13px}
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.p-tile{aspect-ratio:1;background:linear-gradient(180deg,#ff9a00,#ff6a00);color:#fff;font-size:32px;font-weight:900;border-radius:16px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 0 #b33e00,0 8px 15px rgba(0,0,0,.2)}
+.p-tile:active{transform:translateY(3px)}
+.p-tile.empty{background:#f1f1f1;box-shadow:inset 0 3px 8px rgba(0,0,0,.1);color:transparent}
+.badge{display:inline-block;background:#ffe600;color:#5a2300;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:900}
+</style>
+</head>
+<body>
+
+<div id="homePage">
+  <div class="topbar">
+    <div class="points"><span class="star">⭐</span><span id="pointsVal">0</span><span class="plus" onclick="addPoints(10)">+</span></div>
+    <div style="font-size:38px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.2))">🎁</div>
+    <div class="icons"><span onclick="alert('الاعدادات قريبا')">⚙️</span><span onclick="showPage('resultsPage')">🏆</span></div>
+  </div>
+  <div class="invite" onclick="showPage('invitePage')">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:44px">👦</span>
+      <div><h2>ادعو صديق</h2><p>واكسب نقاط إضافية</p><small>👥 + ادعو واكسب</small></div>
+      <span style="font-size:44px">👧</span>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card red" onclick="showPage('wheelPage')"><div class="img">🎡</div><h3>عجلة الحظ</h3><p>لف و اربح جوائز رائعة</p></div>
+    <div class="card blue" onclick="showPage('quizPage')"><div class="img">💡</div><h3>ألعاب الأسئلة</h3><p>20 سؤال - اختبر معلوماتك</p></div>
+    <div class="card green" onclick="showPage('puzzlePage')"><div class="img">🧩</div><h3>تركيب الشكل</h3><p>رتب الأرقام واكسب 30 نقطة</p></div>
+  </div>
+  <div class="row2">
+    <div class="big-card purple" onclick="showPage('quizPage')"><div style="font-size:40px">🅰️ 🅱️ 🅲️</div><h3>اختار حل من 3 حلول</h3><p>اختر الإجابة الصحيحة</p></div>
+    <div class="big-card green2" onclick="showPage('wheelPage')"><div style="font-size:44px">🎮</div><h3>ألعاب متنوعة</h3><p>استمتع بالمزيد</p></div>
+  </div>
+  <div class="bottom">
+    <div class="b-btn brown" onclick="showPage('resultsPage')">🏆<br>النتائج<br><small>والمكافآت</small></div>
+    <div class="b-btn pink" onclick="showPage('invitePage')"><h3>دعوة صديق</h3><small>واكسب نقاط إضافية</small></div>
+    <div class="b-btn orange" onclick="location.href='index.html'">🏠<br>الرئيسية</div>
+  </div>
+</div>
+
+<div id="wheelPage" class="page">
+  <span class="back" onclick="showPage('homePage')">⬅ رجوع</span>
+  <div class="white" style="text-align:center">
+    <h2>🎡 عجلة الحظ 3D</h2>
+    <p style="color:#777;font-size:14px">ليك <b id="triesLeft">5</b> محاولات النهاردة - رصيدك: <b id="pointsVal2">0</b> نقطة</p>
+    <div class="wheel-wrap"><div class="pointer"></div><div id="wheel"></div>
+      <div class="labels">
+        <span style="transform:rotate(22deg) translate(102px,-8px)">خصم 10%</span>
+        <span style="transform:rotate(67deg) translate(102px,-8px)">حاول تاني</span>
+        <span style="transform:rotate(112deg) translate(102px,-8px)">توصيل مجاني</span>
+        <span style="transform:rotate(157deg) translate(102px,-8px)">خصم 20%</span>
+        <span style="transform:rotate(202deg) translate(102px,-8px)">50 جنيه</span>
+        <span style="transform:rotate(247deg) translate(102px,-8px)">حاول تاني</span>
+        <span style="transform:rotate(292deg) translate(102px,-8px)">خصم 15%</span>
+        <span style="transform:rotate(337deg) translate(102px,-8px)">+ 50 نقطة</span>
+      </div>
+    </div>
+    <button class="btn" id="spinBtn" onclick="spin()">لف العجلة</button>
+    <div id="wheelResult" style="margin-top:12px;font-weight:900;display:none"></div>
+  </div>
+</div>
+
+<div id="quizPage" class="page">
+  <span class="back" onclick="showPage('homePage')">⬅ رجوع</span>
+  <div class="white">
+    <h2>💡 ألعاب الأسئلة <span class="badge" id="qCount">1 / 20</span></h2>
+    <p style="color:#777;font-size:13px">كل إجابة صح = +10 نقاط</p>
+    <p id="qText" style="font-weight:900;font-size:19px;margin:14px 0">...</p>
+    <div id="opts"></div>
+    <div id="quizMsg" style="font-weight:900;margin-top:10px"></div>
+    <button class="btn" onclick="nextQ()">السؤال اللي بعده ⏭️</button>
+  </div>
+</div>
+
+<div id="puzzlePage" class="page">
+  <span class="back" onclick="showPage('homePage')">⬅ رجوع</span>
+  <div class="white" style="text-align:center">
+    <h2>🧩 تركيب الشكل</h2>
+    <p style="color:#666;font-size:14px">رتب الأرقام من 1 لـ 8، واضغط على الرقم اللي جنب المربع الفاضي عشان تحركه<br>لو رتبتهم صح هتكسب <b>+30 نقطة</b></p>
+    <div class="puzzle" id="puzzle"></div>
+    <p id="puzzleMsg" style="font-weight:900"></p>
+    <button class="btn" onclick="shufflePuzzle()">خلط من جديد 🔀</button>
+  </div>
+</div>
+
+<div id="invitePage" class="page">
+  <span class="back" onclick="showPage('homePage')">⬅ رجوع</span>
+  <div class="white" style="text-align:center">
+    <h2>👥 ادعو صديق</h2>
+    <p style="color:#666">ابعت اللينك لصاحبك، أول ما يحمل التطبيق من اللينك بتاعك هتاخد <b>+100 نقطة</b></p>
+    <div style="background:#f8f8f8;border:2px dashed #ff6a00;border-radius:14px;padding:12px;margin:14px 0;font-weight:900;font-size:13px;word-break:break-all" id="inviteLinkText">https://play.google.com/store/apps/details?id=ap4198777.viu&ref=SAHLA-USER</div>
+    <input id="inviteLink" value="https://play.google.com/store/apps/details?id=ap4198777.viu&ref=SAHLA-USER" readonly>
+    <button class="btn" onclick="copyInvite()">نسخ لينك التحميل 📋</button>
+    <button class="btn" style="background:linear-gradient(180deg,#2ee66b,#25D366);box-shadow:0 7px 0 #128c4a" onclick="shareWhats()">مشاركة واتساب 💬</button>
+    <button class="btn" style="background:linear-gradient(180deg,#7b2ff7,#5a00b0);box-shadow:0 7px 0 #3a0070" onclick="confirmInvite()">صاحبي حمل التطبيق ✅ +100 نقطة</button>
+    <p id="inviteMsg" style="font-weight:900;margin-top:10px"></p>
+    <p style="font-size:12px;color:#999;margin-top:10px">عدد أصدقائك اللي حملوا: <b id="inviteCount">0</b> صديق</p>
+  </div>
+</div>
+
+<div id="resultsPage" class="page">
+  <span class="back" onclick="showPage('homePage')">⬅ رجوع</span>
+  <div class="white" style="text-align:center">
+    <h2>🏆 النتائج والمكافآت</h2>
+    <p style="font-size:30px;font-weight:900;color:#ff6a00"><span id="pointsVal3">0</span> نقطة ⭐</p>
+    <p style="color:#777">كل 1000 نقطة = خصم 10 جنيه من أي طلب<br>أصدقاء حملوا من لينكك: <b id="inviteCount2">0</b></p>
+    <button class="btn" onclick="alert('لما توصل 1000 نقطة كلم خدمة العملاء')">استبدل النقاط 🎁</button>
+  </div>
+</div>
+
+<script>
+// ===== نقاط من صفر =====
+if(localStorage.getItem('sahla_points_version')!=='v3'){ localStorage.setItem('sahla_points','0'); localStorage.setItem('sahla_points_version','v3'); localStorage.setItem('sahla_invites','0'); }
+let points=parseInt(localStorage.getItem('sahla_points')||'0');
+let invites=parseInt(localStorage.getItem('sahla_invites')||'0');
+function savePoints(){ localStorage.setItem('sahla_points',points); localStorage.setItem('sahla_invites',invites); ['pointsVal','pointsVal2','pointsVal3'].forEach(id=>document.getElementById(id).textContent=points); document.getElementById('inviteCount').textContent=invites; document.getElementById('inviteCount2').textContent=invites; }
+function addPoints(n){ points+=n; savePoints(); }
+savePoints();
+function showPage(id){ document.getElementById('homePage').style.display=id==='homePage'?'block':'none'; ['wheelPage','quizPage','puzzlePage','invitePage','resultsPage'].forEach(p=>document.getElementById(p).classList.toggle('active',p===id)); window.scrollTo(0,0); }
+
+// ===== عجلة - 5 محاولات - متقفش على الجوايز الكبيرة =====
+let currentDeg=0,spinning=false;
+function getTries(){ const today=new Date().toDateString(); let d=JSON.parse(localStorage.getItem('sahla_tries')||'{}'); if(d.day!==today) d={day:today,used:0}; return d; }
+function updateTries(){ let d=getTries(); document.getElementById('triesLeft').textContent=5-d.used; if(d.used>=5){ document.getElementById('spinBtn').textContent='خلصت محاولات النهاردة'; document.getElementById('spinBtn').disabled=true; } }
+updateTries();
+function spin(){ if(spinning) return; let d=getTries(); if(d.used>=5){ alert('خلصت الـ 5 محاولات ❤️'); return; } spinning=true; document.getElementById('spinBtn').disabled=true; document.getElementById('wheelResult').style.display='none'; const allowed=[1,5,7,1,5,7,1,5]; const randomIndex=allowed[Math.floor(Math.random()*allowed.length)]; const target=360*5+(360-(randomIndex*45+22)); currentDeg+=target; document.getElementById('wheel').style.transform=`rotate(${currentDeg}deg)`; setTimeout(()=>{ d.used++; localStorage.setItem('sahla_tries',JSON.stringify(d)); updateTries(); const box=document.getElementById('wheelResult'); box.style.display='block'; if(randomIndex===7){ addPoints(50); box.textContent='مبروك 🎉 كسبت +50 نقطة! رصيدك '+points; box.style.color='#00A651'; } else { box.textContent='حاول تاني 😅 فاضلك '+(5-d.used)+' محاولات'; box.style.color='#ff6a00'; } spinning=false; if(d.used<5) document.getElementById('spinBtn').disabled=false; },4500); }
+
+// ===== 20 سؤال =====
+const qs=[
+{q:'عاصمة مصر إيه؟',o:['القاهرة','الجيزة','أسوان'],a:0},{q:'كم عدد ألوان قوس قزح؟',o:['5','7','9'],a:1},{q:'أسرع حيوان بري؟',o:['الأسد','الفهد','النمر'],a:1},{q:'سهلة بتوصل إيه؟',o:['أي حاجة','أكل بس','ملابس بس'],a:0},{q:'نهر النيل بيعدي في كام دولة؟',o:['5','11','8'],a:1},{q:'أكبر كوكب؟',o:['المريخ','المشتري','زحل'],a:1},{q:'كم عدد أيام السنة الكبيسة؟',o:['365','366','364'],a:1},{q:'لون السماء بالنهار؟',o:['أخضر','أزرق','أحمر'],a:1},{q:'حاصل ضرب 7 × 8 ؟',o:['54','56','64'],a:1},{q:'عاصمة السعودية؟',o:['جدة','الرياض','مكة'],a:1},{q:'أطول برج في العالم؟',o:['برج خليفة','برج القاهرة','برج إيفل'],a:0},{q:'كم عدد أرجل العنكبوت؟',o:['6','8','10'],a:1},{q:'الذهب لونه؟',o:['فضي','ذهبي','أسود'],a:1},{q:'أول شهر في السنة؟',o:['يناير','فبراير','مارس'],a:0},{q:'كم ساعة في اليوم؟',o:['12','24','48'],a:1},{q:'أكبر محيط؟',o:['الأطلنطي','الهادي','الهندي'],a:1},{q:'القطة بتاكل إيه أكتر؟',o:['سمك','خضار','فاكهة'],a:0},{q:'كم عدد حروف اللغة العربية؟',o:['26','28','30'],a:1},{q:'الشمس بتطلع منين؟',o:['الغرب','الشرق','الشمال'],a:1},{q:'تطبيق سهلة بيعمل إيه؟',o:['بيوصل أي حاجة','ألعاب بس','أخبار بس'],a:0},
+];
+let qi=0,answered=false;
+function renderQ(){ answered=false; const it=qs[qi]; document.getElementById('qText').textContent=it.q; document.getElementById('qCount').textContent=(qi+1)+' / 20'; document.getElementById('quizMsg').textContent=''; document.getElementById('opts').innerHTML=it.o.map((t,i)=>`<div class="opt" onclick="checkQ(${i},this)">${t}</div>`).join(''); }
+function checkQ(i,el){ if(answered) return; answered=true; if(qs[qi].a===i){ el.classList.add('correct'); document.getElementById('quizMsg').textContent='صح ✅ +10 نقاط'; document.getElementById('quizMsg').style.color='#00A651'; addPoints(10); } else { el.classList.add('wrong'); document.getElementById('quizMsg').textContent='غلط ❌ الإجابة الصح: '+qs[qi].o[qs[qi].a]; document.getElementById('quizMsg').style.color='#ff3b30'; } }
+function nextQ(){ qi=(qi+1)%qs.length; renderQ(); } renderQ();
+
+// ===== بازل تركيب الشكل =====
+let tiles=[1,2,3,4,5,6,7,8,0];
+function renderPuzzle(){ const c=document.getElementById('puzzle'); c.innerHTML=tiles.map((t,i)=>`<div class="p-tile ${t===0?'empty':''}" onclick="moveTile(${i})">${t===0?'':t}</div>`).join(''); }
+function shufflePuzzle(){ do{ tiles=[1,2,3,4,5,6,7,8,0].sort(()=>Math.random()-.5); }while(!isSolvable()); document.getElementById('puzzleMsg').textContent=''; renderPuzzle(); }
+function isSolvable(){ let inv=0; const arr=tiles.filter(x=>x!==0); for(let i=0;i<arr.length;i++) for(let j=i+1;j<arr.length;j++) if(arr[i]>arr[j]) inv++; return inv%2===0; }
+function moveTile(i){ const empty=tiles.indexOf(0); const r1=Math.floor(i/3),c1=i%3,r2=Math.floor(empty/3),c2=empty%3; if(Math.abs(r1-r2)+Math.abs(c1-c2)!==1) return; [tiles[i],tiles[empty]]=[tiles[empty],tiles[i]]; renderPuzzle(); if(tiles.join(',')==='1,2,3,4,5,6,7,8,0'){ document.getElementById('puzzleMsg').textContent='مبروك 🎉 رتبتها صح! +30 نقطة'; document.getElementById('puzzleMsg').style.color='#00A651'; addPoints(30); } }
+shufflePuzzle();
+
+// ===== دعوة صديق - لينك التحميل بتاعك =====
+const APP_LINK='https://play.google.com/store/apps/details?id=ap4198777.viu';
+let userCode='SAHLA-'+Math.floor(1000+Math.random()*9000);
+if(localStorage.getItem('sahla_user_code')) userCode=localStorage.getItem('sahla_user_code'); else localStorage.setItem('sahla_user_code',userCode);
+const fullLink=APP_LINK+'&ref='+userCode;
+document.getElementById('inviteLink').value=fullLink;
+document.getElementById('inviteLinkText').textContent=fullLink+'\nكودك: '+userCode;
+function copyInvite(){ navigator.clipboard.writeText(fullLink); document.getElementById('inviteMsg').textContent='اتنسخ ✅ ابعته لصاحبك'; }
+function shareWhats(){ window.open('https://wa.me/?text='+encodeURIComponent('نزل تطبيق سهلة من هنا واكسب معايا 🎁 '+fullLink)); }
+function confirmInvite(){ invites++; addPoints(100); document.getElementById('inviteMsg').textContent='مبروك 🎉 صاحبك حمل التطبيق! +100 نقطة - رصيدك '+points; }
+</script>
+</body>
+  </html>
